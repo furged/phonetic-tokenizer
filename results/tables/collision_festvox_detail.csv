@@ -1,0 +1,229 @@
+G2P,variants,collides,phones_per_variant
+eSpeak,har | her,False,h ɑ ː | h ɜ ː
+eSpeak,kuch | kuchh,True,k u ː t ʃ | k u ː t ʃ
+eSpeak,saath | sath,False,s ɑ ː θ | s a θ
+eSpeak,hamesha | humesha,False,h e ɪ m ʃ ə | h j u ː m ɛ ʃ ə
+eSpeak,pyaar | pyar,False,p a ɪ ɑ ː | p j ɑ ː
+eSpeak,jaata | jata,True,d ʒ ɑ ː t ə | d ʒ ɑ ː t ə
+eSpeak,khana | khaana,False,k ɑ ː n ə | k ɑ ː ɹ ɑ ː n ə
+eSpeak,zyada | jyada,False,z a ɪ ɑ ː d ə | d ʒ a ɪ ɑ ː d ə
+eSpeak,pareshaniyon | pareshaaniyon,False,p e ə ʃ ɐ n ɪ j ə n | p e ə ʃ ɑ ː n ɪ j ə n
+eSpeak,phir | fir,True,f ɜ ː | f ɜ ː
+eSpeak,chahta | chahata | chaahta,False,t ʃ ɑ ː t ə | t ʃ a h ɑ ː t ə | t ʃ ɑ ː h t ə
+eSpeak,acha | accha | achcha | achha,False,ɐ t ʃ a | ɐ k h a | ɐ t ʃ t ʃ a | ɐ t ʃ h a
+eSpeak,zaroori | zaruri,False,z a ɹ ɔ ː ɹ i | z ɑ ː ɹ ʊ ə ɹ i
+eSpeak,chhoti | choti,False,s i ː e ɪ t ʃ h ə ʊ t i | t ʃ ə ʊ t i
+eSpeak,jaaye | jaye,False,d ʒ ɑ ː ɹ a ɪ | d ʒ e ɪ
+eSpeak,naya | naaya,False,n e ɪ ə | n ɑ ː j ə
+eSpeak,pura | poora,True,p ʊ ə ɹ ə | p ʊ ə ɹ ə
+eSpeak,ja | jaa,False,j ɑ ː | d ʒ ɑ ː
+eSpeak,sakte | sakate,False,s a k t | s a k e ɪ t
+eSpeak,use | usse,False,j u ː s | ʌ s
+eSpeak,theek | thik,False,θ i ː k | θ ɪ k
+eSpeak,abey | abe,False,ɐ b e ɪ | e ɪ b
+eSpeak,jaana | jana,True,d ʒ ɑ ː n ə | d ʒ ɑ ː n ə
+eSpeak,zaroorat | zarurat,False,z a ɹ ɔ ː ɹ a t | z ɑ ː ɹ ʊ ə ɹ a t
+eSpeak,bhool | bhul,False,b u ː l | b ʌ l
+eSpeak,aankhon | ankhon,False,ɑ ː ŋ k h ɒ n | a ŋ k h ɒ n
+eSpeak,kahan | kahaan,False,k a h a n | k a h ɑ ː n
+eSpeak,kyon | kyun,False,k a ɪ ə ʊ n | k a ɪ ʌ n
+eSpeak,cheez | chiz,False,t ʃ i ː z | t ʃ ɪ z
+eSpeak,kahani | kahaani,True,k a h ɑ ː n i | k a h ɑ ː n i
+eSpeak,aapko | aapako,False,ɑ ː p k ə ʊ | ɑ ː p ɑ ː k ə ʊ
+eSpeak,dhyan | dhyaan,False,d i ː h a ɪ ə n | d i ː h a ɪ ɑ ː n
+eSpeak,adhura | adhoora,False,ɐ d h j ʊ ə ɹ ə | ɐ d h ɔ ː ɹ ə
+eSpeak,paata | pata,True,p ɑ ː t ə | p ɑ ː t ə
+eSpeak,jaane | jane,False,d ʒ ɑ ː n | d ʒ e ɪ n
+eSpeak,taiyaar | tayyar,True,t e ɪ j ɑ ː | t e ɪ j ɑ ː
+eSpeak,favourite | favorite,False,f e ɪ v ɹ ɪ t | f e ɪ v ə ɹ ɪ t
+eSpeak,karke | karake,False,k ɑ ː k | k a ɹ ə k
+eSpeak,aapne | aapane,False,ɑ ː p n ɪ | ɑ ː p e ɪ n
+eSpeak,kharab | kharaab,False,k ɑ ː ɹ a b | k ɑ ː ɹ ɑ ː b
+eSpeak,bhookh | bhook,True,b ʊ k | b ʊ k
+eSpeak,sukoon | sukun,False,s u ː k u ː n | s u ː k ʌ n
+eSpeak,adhuri | adhoori,False,ɐ d h j ʊ ə ɹ i | ɐ d h ɔ ː ɹ i
+eSpeak,pyari | pyaari,False,p j ɑ ː ɹ i | p a ɪ ɑ ː ɹ i
+eSpeak,humari | hamari,False,h j u ː m ə ɹ i | h a m ə ɹ i
+eSpeak,darr | dar,True,d ɑ ː | d ɑ ː
+eSpeak,kaash | kash,False,k ɑ ː ʃ | k a ʃ
+eSpeak,bekaar | bekar,True,b ɪ k ɑ ː | b ɪ k ɑ ː
+eSpeak,us | uss,True,ʌ s | ʌ s
+eSpeak,isliye | isiliye,False,ɪ s l ɪ a ɪ | ɪ s ɪ l ɪ a ɪ
+eSpeak,pareshani | pareshaani,True,p e ə ʃ ɑ ː n i | p e ə ʃ ɑ ː n i
+eSpeak,shaam | sham,False,ʃ ɑ ː m | ʃ a m
+eSpeak,sikhna | sikhana,False,s ɪ k h n ə | s ɪ k h ɑ ː n ə
+eSpeak,dusre | doosre,False,d ʌ s ə | d u ː s ə
+eSpeak,dhoondhne | dhundhne,False,d u ː n d n | d ʌ n d n
+eSpeak,wapas | waapas,True,w ɑ ː p ə z | w ɑ ː p ə z
+eSpeak,khoobsurat | khubsoorat | khubsurat,False,k u ː b s ə ɹ a t | k ʌ b s ɔ ː ɹ a t | k ʌ b s ə ɹ a t
+eSpeak,achhi | achchi | acchi,False,ɐ t ʃ h a ɪ | ɐ t ʃ t ʃ a ɪ | ɐ k h a ɪ
+eSpeak,sikhaya | sikhaaya,False,s ɪ k h e ɪ ə | s ɪ k h ɑ ː j ə
+eSpeak,bura | buraa,False,b j ʊ ə ɹ ə | b j ʊ ə ɹ ɑ ː
+eSpeak,mann | man,True,m a n | m a n
+eSpeak,vishwas | vishwaas,False,v ɪ ʃ w ə z | v ɪ ʃ w ɑ ː z
+eSpeak,jaega | jaayega | jayega,False,j i ː ɡ ə | d ʒ ɑ ː j ɛ ɡ ə | d ʒ e ɪ ɛ ɡ ə
+eSpeak,hamare | humare,False,h a m e ə | h j u ː m e ə
+eSpeak,baarish | barish,True,b ɑ ː ɹ ɪ ʃ | b ɑ ː ɹ ɪ ʃ
+eSpeak,ghoomne | ghumne,False,ɡ u ː m n ɪ | ɡ ʌ m n ɪ
+eSpeak,humara | hamara,False,h j u ː m ɑ ː ɹ ə | h a m ɑ ː ɹ ə
+eSpeak,jaayegi | jayegi | jaegi,False,d ʒ ɑ ː j ɛ ɡ ɪ | d ʒ e ɪ ɛ ɡ ɪ | j i ː ɡ ɪ
+eSpeak,umeed | ummeed,False,j u ː m i ː d | ʌ m i ː d
+eSpeak,karoon | karun,False,k a ɹ u ː n | k ɑ ː ɹ ʌ n
+eSpeak,padhai | padhaai,False,p a d h a ɪ | p a d h ɑ ː ɹ i
+eSpeak,shaadi | shadi,False,ʃ ɑ ː d i | ʃ a d i
+eSpeak,kaunsi | konsi,False,k ɔ ː n s i | k ɒ n s i
+eSpeak,aayega | ayega,False,ɑ ː j ɛ ɡ ə | a ɪ ɛ ɡ ə
+eSpeak,khaali | khali,False,k ɑ ː ɹ ɑ ː l i | k ɑ ː l i
+eSpeak,taqat | taaqat,False,t a k a t | t ɑ ː k a t
+eSpeak,shanti | shaanti,False,ʃ a n t i | ʃ ɑ ː n t i
+eSpeak,galti | galati,False,ɡ ɒ l t i | ɡ a l ɑ ː t i
+eSpeak,udaas | udas,False,j u ː d ɑ ː z | j u ː d ə z
+eSpeak,yaadgar | yaadgaar | yadgar,False,j ɑ ː d ɡ ə | j ɑ ː d ɡ ɑ ː | j a d ɡ ə
+eSpeak,awaaz | aawaz,False,ɐ w ɑ ː z | ɑ ː w a z
+eSpeak,arey | arre,False,a ɹ i | ɑ ː
+eSpeak,chutti | chhutti,False,t ʃ ʌ t i | s i ː e ɪ t ʃ h ʌ t i
+eSpeak,dhoond | dhoondh,True,d i ː h u ː n d | d i ː h u ː n d
+eSpeak,banayi | banaayi,False,b a n e ɪ i | b a n ɑ ː j i
+eSpeak,khaaya | khaya,False,k ɑ ː ɹ e ɪ ə | k ɑ ː j ə
+eSpeak,banta | banata,False,b a n t ə | b a n ɑ ː t ə
+eSpeak,haal | hal,False,h ɑ ː l | h a l
+eSpeak,achhe | achche | ache,False,ɐ t ʃ h ɛ | ɐ t ʃ t ʃ ɛ | e ɪ k
+eSpeak,samajhte | samjhte,False,s a m a d ʒ h t | s a m d ʒ h t
+eSpeak,pareshan | pareshaan,False,p e ə ʃ ə n | p e ə ʃ ɑ ː n
+eSpeak,samajhta | samjhta,False,s a m a d ʒ h t ə | s a m d ʒ h t ə
+eSpeak,dimaag | dimag,False,d ɪ m ɑ ː ɡ | d ɪ m a ɡ
+eSpeak,pyaara | pyara,False,p a ɪ ɑ ː ɹ ə | p j ɑ ː ɹ ə
+eSpeak,muskuraate | muskurate,False,m ʌ s k j ʊ ə ɹ ɑ ː t | m ʌ s k j ʊ ɹ e ɪ t
+eSpeak,lagaane | lagane,False,l a ɡ ɑ ː n | l a ɡ e ɪ n
+eSpeak,seekha | sikha,False,s i ː k ə | s ɪ k ə
+eSpeak,jisaka | jiska,False,d ʒ ɪ s ɑ ː k ə | d ʒ ɪ s k ə
+eSpeak,haalat | halat,False,h ɑ ː l a t | h a l a t
+eSpeak,paya | paaya,False,p e ɪ ə | p ɑ ː j ə
+eSpeak,dhoondha | dhoonda,False,d u ː n d h ə | d u ː n d ə
+eSpeak,shaamil | shamil,False,ʃ ɑ ː m ɪ l | ʃ a m ɪ l
+eSpeak,adhure | adhoore,False,ɐ d h j ʊ ə | ɐ d h ɔ ː
+eSpeak,sambhal | sambhaal,False,s a m b h ə l | s a m b h ɑ ː l
+eSpeak,satati | sataati,True,s a t ɑ ː t i | s a t ɑ ː t i
+eSpeak,jaaun | jaun,False,d ʒ ɑ ː ɹ ʌ n | d ʒ ɔ ː n
+eSpeak,humor | humour,True,h j u ː m ə | h j u ː m ə
+eSpeak,aasaan | asaan,False,ɑ ː s ɑ ː n | ɐ s ɑ ː n
+eSpeak,peechhe | peeche,False,p i ː t ʃ h | p i ː t ʃ
+eSpeak,pehchaan | pehchan,False,p e ɪ t ʃ ɑ ː n | p e ɪ t ʃ ə n
+eSpeak,mazaak | mazak,False,m a z ɑ ː k | m a z a k
+eSpeak,kaafi | kafi,False,k ɑ ː f i | k a f i
+eSpeak,chu | chhu,False,t ʃ u ː | s i ː e ɪ t ʃ e ɪ t ʃ j u ː
+eSpeak,andaaz | andaz,False,a n d ɑ ː z | a n d a z
+Festvox (no stress),har | her,False,(hh aa r | (hh er
+Festvox (no stress),kuch | kuchh,True,(k ah ch | (k ah ch
+Festvox (no stress),saath | sath,False,(s aa th | (s ae th
+Festvox (no stress),hamesha | humesha,False,(hh ey m sh ax | (hh y uw m ey sh ax
+Festvox (no stress),pyaar | pyar,False,(p ay r | (p ay aa r
+Festvox (no stress),jaata | jata,True,(jh aa t ax | (jh aa t ax
+Festvox (no stress),khana | khaana,True,(k ae n ax | (k ae n ax
+Festvox (no stress),zyada | jyada,False,(z ay aa d ax | (jh ay aa d ax
+Festvox (no stress),pareshaniyon | pareshaaniyon,True,(p eh r sh ae n ih y aa n | (p eh r sh ae n ih y aa n
+Festvox (no stress),phir | fir,False,(f r | (f er
+Festvox (no stress),chahta | chahata | chaahta,False,(ch ae t ax | (ch hh aa t ax | (ch ax t ax
+Festvox (no stress),acha | accha | achcha | achha,False,(ax ax | (ae ch ax | (ae k ch ax | (ae k hh ax
+Festvox (no stress),zaroori | zaruri,False,(z er ao r iy | (z r r iy
+Festvox (no stress),chhoti | choti,False,(ch hh ow t iy | (ch ow t iy
+Festvox (no stress),jaaye | jaye,False,(jh aa | (jh ey
+Festvox (no stress),naya | naaya,False,(n ey ax | (n ax
+Festvox (no stress),pura | poora,False,(p uh r ax | (p uh er ax
+Festvox (no stress),ja | jaa,False,(y aa | (jh ae aa
+Festvox (no stress),sakte | sakate,False,(s ae k t | (s aa k ey t
+Festvox (no stress),use | usse,False,(y uw s | (ah s
+Festvox (no stress),theek | thik,False,(th iy k | (th ih k
+Festvox (no stress),abey | abe,False,(ax b iy | (ey b
+Festvox (no stress),jaana | jana,True,(jh ae n ax | (jh ae n ax
+Festvox (no stress),zaroorat | zarurat,False,(z er er ae t | (z r r aa t
+Festvox (no stress),bhool | bhul,False,(b uw l | (b ah l
+Festvox (no stress),aankhon | ankhon,True,(ae ng k ax n | (ae ng k ax n
+Festvox (no stress),kahan | kahaan,False,(k ax hh aa n | (k ae hh aa n
+Festvox (no stress),kyon | kyun,False,(k y aa n | (k ay ah n
+Festvox (no stress),cheez | chiz,False,(ch iy z | (ch ih z
+Festvox (no stress),kahani | kahaani,True,(k ae hh aa n iy | (k ae hh aa n iy
+Festvox (no stress),aapko | aapako,False,(ae p k ow | (ae p aa k ow
+Festvox (no stress),dhyan | dhyaan,False,(d ay ax n | (d ay aa n
+Festvox (no stress),adhura | adhoora,False,(ae d hh uh r ax | (ae d hh ao r ax
+Festvox (no stress),paata | pata,True,(p aa t ax | (p aa t ax
+Festvox (no stress),jaane | jane,False,(jh aa n | (jh ey n
+Festvox (no stress),taiyaar | tayyar,False,(t ay y r | (t ey y aa r
+Festvox (no stress),favourite | favorite,True,(f ey v er ih t | (f ey v er ih t
+Festvox (no stress),karke | karake,False,(k aa r k | (k aa r aa k
+Festvox (no stress),aapne | aapane,False,(ae p n | (ax p aa n
+Festvox (no stress),kharab | kharaab,False,(k er ax b | (k er aa b
+Festvox (no stress),bhookh | bhook,True,(b uh k | (b uh k
+Festvox (no stress),sukoon | sukun,False,(s uw k n | (s uw k ah n
+Festvox (no stress),adhuri | adhoori,False,(ae d hh r iy | (ae d hh ao r iy
+Festvox (no stress),pyari | pyaari,True,(p ay aa r iy | (p ay aa r iy
+Festvox (no stress),humari | hamari,False,(hh y uw m aa r iy | (hh ae m aa r iy
+Festvox (no stress),darr | dar,False,(d eh r | (d aa r
+Festvox (no stress),kaash | kash,False,(k aa sh | (k ae sh
+Festvox (no stress),bekaar | bekar,False,(b eh k r | (b ih k aa er
+Festvox (no stress),us | uss,False,(ah s | (uw s
+Festvox (no stress),isliye | isiliye,False,(ay s l ay iy | (ay s ih l ay iy
+Festvox (no stress),pareshani | pareshaani,True,(p eh r sh aa n iy | (p eh r sh aa n iy
+Festvox (no stress),shaam | sham,False,(sh ax m | (sh ae m
+Festvox (no stress),sikhna | sikhana,False,(s ih k n ax | (s ih k hh ae n ax
+Festvox (no stress),dusre | doosre,False,(d ah s r | (d uw s er
+Festvox (no stress),dhoondhne | dhundhne,False,(d uw n d n | (d ah n d n
+Festvox (no stress),wapas | waapas,True,(w aa p ax s | (w aa p ax s
+Festvox (no stress),khoobsurat | khubsoorat | khubsurat,False,(k uw b s r aa t | (k uw b s er ae t | (k ah b s r aa t
+Festvox (no stress),achhi | achchi | acchi,False,(ae k iy | (ae k ch iy | (ae k iy
+Festvox (no stress),sikhaya | sikhaaya,True,(s ih k hh ax | (s ih k hh ax
+Festvox (no stress),bura | buraa,False,(b uh r ax | (b y uw r aa
+Festvox (no stress),mann | man,True,(m ae n | (m ae n
+Festvox (no stress),vishwas | vishwaas,False,(v ih sh w ax s | (v ih sh w aa z
+Festvox (no stress),jaega | jaayega | jayega,False,(y ey iy g ax | (jh ey ey g ax | (jh ey ey g ax
+Festvox (no stress),hamare | humare,False,(hh ae m aa r | (hh y uw m eh r
+Festvox (no stress),baarish | barish,False,(b r ih sh | (b eh r ih sh
+Festvox (no stress),ghoomne | ghumne,False,(g uw m n | (g ah m n
+Festvox (no stress),humara | hamara,False,(hh y uw m aa r ax | (hh ae m aa r ax
+Festvox (no stress),jaayegi | jayegi | jaegi,False,(jh ey ey jh iy | (jh ey ey jh iy | (y ey iy jh iy
+Festvox (no stress),umeed | ummeed,False,(ax m iy d | (ah m iy d
+Festvox (no stress),karoon | karun,True,(k er uw n | (k er uw n
+Festvox (no stress),padhai | padhaai,True,(p ae d aa iy | (p ae d aa iy
+Festvox (no stress),shaadi | shadi,True,(sh aa d iy | (sh aa d iy
+Festvox (no stress),kaunsi | konsi,False,(k ao n s iy | (k aa n s iy
+Festvox (no stress),aayega | ayega,False,(ey ey g ax | (ay eh g ax
+Festvox (no stress),khaali | khali,True,(k aa l iy | (k aa l iy
+Festvox (no stress),taqat | taaqat,True,(t aa k ax t | (t aa k ax t
+Festvox (no stress),shanti | shaanti,True,(sh ae n t iy | (sh ae n t iy
+Festvox (no stress),galti | galati,False,(g ao l t iy | (g aa l aa t iy
+Festvox (no stress),udaas | udas,False,(y uw d aa z | (y uw d ax z
+Festvox (no stress),yaadgar | yaadgaar | yadgar,False,(iy aa d jh er | (iy aa d jh aa r | (y ae d jh er
+Festvox (no stress),awaaz | aawaz,False,(ax w aa z | (aa w aa z
+Festvox (no stress),arey | arre,False,(ae r iy | (r
+Festvox (no stress),chutti | chhutti,False,(ch ah t iy | (ch hh ah t iy
+Festvox (no stress),dhoond | dhoondh,True,(d uw n d | (d uw n d
+Festvox (no stress),banayi | banaayi,False,(b ae n aa iy | (b ey n aa iy
+Festvox (no stress),khaaya | khaya,True,(k ax | (k ax
+Festvox (no stress),banta | banata,False,(b ae n t ax | (b ae n aa t ax
+Festvox (no stress),haal | hal,False,(hh aa l | (hh ae l
+Festvox (no stress),achhe | achche | ache,False,(ae k hh | (ae k k | (ey k
+Festvox (no stress),samajhte | samjhte,False,(s ax m aa jh t | (s ae m jh t
+Festvox (no stress),pareshan | pareshaan,False,(p eh r sh ax n | (p eh r sh aa n
+Festvox (no stress),samajhta | samjhta,False,(s ax m aa jh t ax | (s ae m jh t ax
+Festvox (no stress),dimaag | dimag,False,(d ih m ax g | (d ih m ae g
+Festvox (no stress),pyaara | pyara,True,(p ay aa r ax | (p ay aa r ax
+Festvox (no stress),muskuraate | muskurate,False,(m ah s k uh er ey t | (m ah s k uh er ax t
+Festvox (no stress),lagaane | lagane,True,(l aa g aa n | (l aa g aa n
+Festvox (no stress),seekha | sikha,False,(s iy k hh ax | (s ih k hh ax
+Festvox (no stress),jisaka | jiska,False,(jh ih s aa k ax | (jh ih s k ax
+Festvox (no stress),haalat | halat,False,(hh ae l ax t | (hh ax l ax t
+Festvox (no stress),paya | paaya,False,(p ey ax | (p ax
+Festvox (no stress),dhoondha | dhoonda,False,(d uw n d hh ax | (d uw n d ax
+Festvox (no stress),shaamil | shamil,True,(sh aa m ax l | (sh aa m ax l
+Festvox (no stress),adhure | adhoore,False,(ae d hh y er r | (ae d hh ao r
+Festvox (no stress),sambhal | sambhaal,False,(s ae m b hh ax l | (s ae m b hh aa l
+Festvox (no stress),satati | sataati,True,(s ae t aa t iy | (s ae t aa t iy
+Festvox (no stress),jaaun | jaun,True,(jh ao n | (jh ao n
+Festvox (no stress),humor | humour,False,(hh y uw m er | (hh y uw m ao r
+Festvox (no stress),aasaan | asaan,False,(aa s ax n | (ax s ax n
+Festvox (no stress),peechhe | peeche,False,(p iy ch hh | (p iy k
+Festvox (no stress),pehchaan | pehchan,False,(p eh ch aa n | (p eh ch ax n
+Festvox (no stress),mazaak | mazak,False,(m aa z aa k | (m aa z ae k
+Festvox (no stress),kaafi | kafi,True,(k aa f iy | (k aa f iy
+Festvox (no stress),chu | chhu,False,(ch uw | (ch hh uw
+Festvox (no stress),andaaz | andaz,True,(ae n d aa z | (ae n d aa z
