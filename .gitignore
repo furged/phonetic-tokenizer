@@ -47,6 +47,12 @@ wandb/
 
 # Results: tables and plots are KEPT (not ignored)
 # results/tables/*.csv  -> committed
-# results/plots/*.png   -> committed if smallresults/logs/
+# results/plots/*.png -> committed if small
 temp_phonemes.txt
 .venv312/
+.venv310/
+results/logs/
+
+# Generated artifacts
+results/tokenizers/
+test_hindi.wav

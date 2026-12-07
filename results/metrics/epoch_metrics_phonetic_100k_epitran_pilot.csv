@@ -1,0 +1,6 @@
+representation,epoch,train_loss,bpc,test_cross_entropy_nats,test_tokens_scored,original_roman_test_characters
+phonetic,1,5.245645345529146,,,,
+phonetic,2,4.56463811645128,,,,
+phonetic,3,4.362099779703539,,,,
+phonetic,4,4.268565121704281,,,,
+phonetic,5,4.2104184749624975,2.2375131468961618,1550083.7764573097,374587,999457
