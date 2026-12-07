@@ -1,63 +1,91 @@
-"""Collision rate: do spelling variants of the same word map to the same tokens?"""
-
 import sys
-sys.path.insert(0, '.')
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+"""Collision rate using the saved 100K tokenizers."""
 
 import csv
 from pathlib import Path
-from tokenizer.phonetic_g2p import PhoneticTokenizer, build_phonetic_bpe
-from baselines.bpe_tokenizer import BPETokenizer
+
+from tokenizers import Tokenizer
+from tokenizer.phonetic_g2p import PhoneticTokenizer
 
 GROUPS_PATH = Path("data/raw/spelling_variants.csv")
-TRAIN_PATH = "data/processed/train.txt"
-OUT_PATH = Path("results/tables/collision_rate.csv")
+BPE_PATH = Path("results/tokenizer_bpe_100k.json")
+PHONETIC_PATH = Path("results/tokenizer_phonetic_100k.json")
+OUT_PATH = Path("results/tables/collision_rate_100k.csv")
 
 
 def read_groups(path):
-    """Header row, then: hindi, variant_1..variant_n, source. Returns variant lists only."""
     groups = []
-    with open(path, encoding="utf-8") as f:
+    with path.open(encoding="utf-8", newline="") as f:
         reader = csv.reader(f)
         header = next(reader)
-        variant_cols = [i for i, h in enumerate(header) if h.startswith("variant_")]
+        cols = [i for i, name in enumerate(header)
+                if name.startswith("variant_")]
+
         for row in reader:
-            variants = [row[i].strip() for i in variant_cols if i < len(row) and row[i].strip()]
+            variants = [
+                row[i].strip() for i in cols
+                if i < len(row) and row[i].strip()
+            ]
             if len(variants) >= 2:
                 groups.append(variants)
+
     return groups
 
 
 def collides(encode, variants):
-    """True if every variant in the group gets the same token sequence."""
-    seqs = [tuple(encode(v)) for v in variants]
-    return len(set(seqs)) == 1
+    sequences = [tuple(encode(v)) for v in variants]
+    return len(set(sequences)) == 1
 
 
 def main():
+    for path in (GROUPS_PATH, BPE_PATH, PHONETIC_PATH):
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing file: {path}")
+
     groups = read_groups(GROUPS_PATH)
-    print(f"Loaded {len(groups)} spelling groups")
+    if not groups:
+        raise ValueError("No spelling groups found.")
 
-    phonetic_bpe = build_phonetic_bpe(TRAIN_PATH, vocab_size=2000)
-    bpe = BPETokenizer(vocab_size=2000)
-    bpe.train(TRAIN_PATH)
+    # Load the exact saved 100K tokenizers.
+    bpe = Tokenizer.from_file(str(BPE_PATH))
+    phonetic_bpe = Tokenizer.from_file(str(PHONETIC_PATH))
 
-    # Wrap both so they expose encode() -> list of ids
-    phon_encode = phonetic_bpe.encode
-    bpe_encode = bpe.encode
+    # Same eSpeak G2P preprocessing as phonetic training.
+    phonetic_g2p = PhoneticTokenizer()
 
-    phon_hits = sum(collides(phon_encode, g) for g in groups)
-    bpe_hits = sum(collides(bpe_encode, g) for g in groups)
-    n = len(groups)
+    def encode_bpe(text):
+        return bpe.encode(text).ids
 
-    print(f"BPE collision rate:      {bpe_hits}/{n} = {bpe_hits/n:.3f}")
-    print(f"Phonetic collision rate: {phon_hits}/{n} = {phon_hits/n:.3f}")
+    def encode_phonetic(text):
+        phonemes = phonetic_g2p.text_to_phonemes(text)
+        return phonetic_bpe.encode(" ".join(phonemes)).ids
+
+    total = len(groups)
+    bpe_hits = sum(collides(encode_bpe, g) for g in groups)
+    phonetic_hits = sum(collides(encode_phonetic, g) for g in groups)
+
+    print(f"Groups: {total}")
+    print(f"BPE vocab: {bpe.get_vocab_size()}")
+    print(f"Phonetic-BPE vocab: {phonetic_bpe.get_vocab_size()}")
+    print(f"BPE: {bpe_hits}/{total} = {bpe_hits / total:.3f}")
+    print(f"Phonetic-BPE: {phonetic_hits}/{total} = {phonetic_hits / total:.3f}")
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_PATH, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["Tokenizer", "Groups", "Colliding groups", "Collision rate"])
-        w.writerow(["BPE", n, bpe_hits, f"{bpe_hits/n:.3f}"])
-        w.writerow(["Phonetic", n, phon_hits, f"{phon_hits/n:.3f}"])
+    with OUT_PATH.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "Tokenizer", "Groups", "Colliding groups", "Collision rate"
+        ])
+        writer.writerow([
+            "BPE", total, bpe_hits, f"{bpe_hits / total:.3f}"
+        ])
+        writer.writerow([
+            "Phonetic-BPE", total, phonetic_hits,
+            f"{phonetic_hits / total:.3f}"
+        ])
+
     print(f"Saved to {OUT_PATH}")
 
 
