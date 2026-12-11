@@ -225,21 +225,21 @@ Two metrics are reported because the three tokenizers can segment the same sourc
 
 ### 1. Bits per token
 
-\[
+$$
 \text{bits/token} =
 \frac{\text{total test cross-entropy in nats}}
 {\ln(2)\times\text{number of scored tokens}}
-\]
+$$
 
 This describes average prediction cost per tokenizer token. Because token counts depend on the tokenizer, it is not a shared-unit comparison across representations.
 
 ### 2. Bits per original Roman character
 
-\[
+$$
 \text{bits/original character} =
 \frac{\text{total test cross-entropy in nats}}
 {\ln(2)\times\text{original Roman test characters}}
-\]
+$$
 
 The denominator is **999,457 original Roman test characters for every pipeline**. This is the common-denominator metric and the fairest of the two for comparing representations.
 
