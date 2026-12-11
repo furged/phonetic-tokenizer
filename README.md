@@ -91,36 +91,87 @@ The final analysis script produces the following figures:
 
 The diagram below shows the **final** experiment pipeline. The phonetic path deliberately includes Devanagari normalization first; it is not a direct Roman-to-IPA conversion.
 
-```mermaid
-flowchart TD
-    A["L3Cube-HingCorpus<br/>Romanized Hinglish archive"] --> B["Reservoir sample<br/>100,000 lines · seed 42"]
-    B --> C["Frozen aligned split<br/>90,000 train · 10,000 test"]
-    C --> D["Word inventory + context extraction<br/>56,170 unique word types"]
-    D --> E["Select frequent word types<br/>12,679 types · target 95% occurrence coverage"]
-    E --> F["Context-assisted normalization<br/>GPT-4.1-mini"]
-    F --> G["Normalization mapping<br/>5,345 Hindi mappings"]
-
-    C --> R["Roman representation<br/>Original Romanized text"]
-    C --> H["Devanagari construction<br/>Apply selected Hindi mappings"]
-    G --> H
-    H --> I["Devanagari representation<br/>Unmapped / non-Hindi material retained"]
-    I --> J["Epitran hin-Deva<br/>Convert Devanagari portions to IPA strings"]
-    J --> K["Phonetic representation<br/>Mixed IPA / Roman text"]
-
-    R --> L["Train independent BPE tokenizer<br/>Target vocabulary: 2,000"]
-    I --> M["Train independent BPE tokenizer<br/>Target vocabulary: 2,000"]
-    K --> N["Train independent BPE tokenizer<br/>Target vocabulary: 2,000"]
-
-    L --> O["Matched nanoGPT-style Transformer"]
-    M --> O
-    N --> O
-    O --> P["Train each representation<br/>5 epochs · seeds 42, 17, 23, 101"]
-    P --> Q["Evaluate on aligned held-out examples<br/>10,000 test lines"]
-    Q --> S["Bits / token"]
-    Q --> T["Bits / original Roman character<br/>999,457-character shared denominator"]
-    S --> U["Aggregate across seeds<br/>Mean ± sample SD"]
-    T --> U
-    U --> V["Final tables and plots"]
+```text
+                         L3Cube-HingCorpus
+                      Romanized Hinglish archive
+                                |
+                                v
+                    Reservoir sample: 100,000 lines
+                              seed 42
+                                |
+                                v
+                   Frozen aligned train/test split
+                      90,000 train / 10,000 test
+                                |
+                 +--------------+----------------+
+                 |                               |
+                 v                               v
+        Word inventory + contexts        Original Roman corpus
+          56,170 word types                       |
+                 |                                |
+                 v                                v
+       Select frequent word types              ROMAN PATH
+       12,679 types; target 95%                    |
+       occurrence coverage                        v
+                 |                         Train Roman BPE
+                 v                                |
+       GPT-4.1-mini normalization                  |
+                 |                                |
+                 v                                |
+        Normalization mapping                     |
+         5,345 Hindi mappings                     |
+                 |                                |
+                 v                                |
+       Apply Hindi-to-Devanagari mappings         |
+       Retain unmapped / non-Hindi text           |
+                 |                                |
+          +------+-------------------+            |
+          |                          |            |
+          v                          v            |
+    DEVANAGARI PATH            PHONETIC PATH       |
+          |                          |            |
+          v                          v            |
+    Train Devanagari BPE      Epitran hin-Deva    |
+          |                   on Devanagari text  |
+          |                          |            |
+          |                          v            |
+          |                  Mixed IPA / Roman    |
+          |                          |            |
+          |                          v            |
+          |                  Train Phonetic BPE   |
+          |                          |            |
+          +--------------------------+------------+
+                                     |
+                                     v
+                       Three independent BPE tokenizers
+                         Target vocabulary: 2,000
+                                     |
+                                     v
+                       Matched nanoGPT-style Transformer
+                         4 layers / 4 heads / 128 dim
+                                     |
+                                     v
+                        Train each pipeline for 5 epochs
+                           Seeds: 42, 17, 23, 101
+                                     |
+                                     v
+                       Evaluate on aligned 10K test set
+                                     |
+                    +----------------+----------------+
+                    |                                 |
+                    v                                 v
+               Bits / token                 Bits / original Roman char
+                                              Shared denominator:
+                                                999,457 chars
+                    |                                 |
+                    +----------------+----------------+
+                                     |
+                                     v
+                        Aggregate across four seeds
+                            Mean ± sample SD
+                                     |
+                                     v
+                         Final tables and plots
 ```
 
 ---
