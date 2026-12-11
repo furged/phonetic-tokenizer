@@ -1,246 +1,338 @@
-# Sound Over Spelling
+<div align="center">
 
-### Phonetic vs. Subword Tokenization for Hindi/Hinglish Language Modeling
+# SOUND OVER SPELLING
 
-**Research question:** Does converting Hinglish text into phonetic representations make language models more robust to spelling variations than standard subword tokenization?
+### Phonetic and Orthographic BPE for Hinglish Language Modeling
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![PyTorch](https://img.shields.io/badge/PyTorch-nanoGPT-orange)
-![Status](https://img.shields.io/badge/Status-Pilot%20Results%20Available-yellow)
-![Data](https://img.shields.io/badge/Data-L3Cube--HingCorpus-yellow)
-![G2P](https://img.shields.io/badge/G2P-Epitran-purple)
-![Tokenizer](https://img.shields.io/badge/Tokenizer-Phonetic%20vs%20BPE-red)
+**A controlled comparison of Roman, Devanagari, and Epitran-IPA representations**
 
----
+[![Research](https://img.shields.io/badge/Research-Hinglish%20NLP-5B6CFF?style=for-the-badge)]()
+[![Tokenization](https://img.shields.io/badge/Tokenization-BPE-0F9D8A?style=for-the-badge)]()
+[![Experiments](https://img.shields.io/badge/Experiments-4%20random%20seeds-EA8A2F?style=for-the-badge)]()
 
-## The Idea
-
-Hinglish has no standardized spelling. The same Hindi word can be written in multiple ways:
-
-```text
-acha   accha   achha   achcha  -> "good"
-kuch   kuchh                   -> "something"
-```
-
-Traditional BPE tokenization works on spelling. Therefore, different spellings can produce different token sequences even when they represent the same word.
-
-Phonetic tokenization attempts to address this by converting text into representations of its pronunciation before applying BPE.
-
-```text
-Spelling-based:
-acha  -> BPE -> tokens based on spelling
-accha -> BPE -> different token sequence
-
-Phonetic-based:
-acha  -> phonetic representation
-accha -> phonetic representation
-         -> potentially similar representations
-```
-
-The goal is to investigate whether representing words by their sounds can reduce the impact of spelling variations in Hinglish.
+</div>
 
 ---
 
-## Experimental Approach
+## Overview
 
-Three text representations are being compared:
+Hinglish is commonly written in the Roman script, but unlike standardized writing systems, it has no single universally followed spelling convention. The same Hindi word may appear in several forms:
 
-1. **Roman BPE:** Original Romanized Hinglish text.
-2. **Devanagari BPE:** Hindi text represented in Devanagari script.
-3. **Epitran-IPA BPE:** Hindi text converted into IPA-based phonetic representations using Epitran.
-
-### Why Epitran instead of eSpeak?
-
-The earlier eSpeak experiment had inconsistent results when processing Romanized Hinglish directly. Some words were interpreted using English pronunciation rules instead of Hindi pronunciation.
-
-Epitran was introduced to provide a more controlled grapheme-to-phoneme conversion pipeline for Devanagari Hindi.
-
-The updated pipeline is:
-
-```text
-Roman Hinglish
-      |
-      v
-Hindi word identification
-      |
-      v
-Devanagari conversion
-      |
-      v
-Epitran G2P conversion
-      |
-      v
-IPA representation
-      |
-      v
-BPE tokenization
-      |
-      v
-nanoGPT training
-```
-
-English words, proper nouns and other uncertain words require separate handling. Not every word can be safely converted using Hindi pronunciation rules.
-
----
-
-## Latest Pilot Results
-
-The latest experiment compares all three representations using the same 100k-sentence corpus and shared train-test split.
-
-| Measure | Roman BPE | Devanagari BPE | Epitran-IPA BPE |
-|---|---:|---:|---:|
-| Target vocabulary size | 2000 | 2000 | 2000 |
-| Test BPC | 2.2513 | 2.2785 | **2.2375** |
-
-### Initial observations
-
-- Epitran-IPA BPE achieved the lowest BPC in the current pilot.
-- Roman BPE performed slightly worse.
-- Devanagari BPE had the highest BPC.
-- The difference between the results is small and should not be treated as conclusive.
-
-**Important:** BPC across different representations is an approximate comparison because the models predict different token sequences. The evaluation uses the original Roman test character count as the common denominator.
-
-These results are preliminary and do not yet establish that phonetic tokenization is more robust to spelling variations.
-
----
-
-## Data and Preprocessing
-
-**Dataset:** L3Cube-HingCorpus (Romanized Hinglish archive)
-
-- Total sample: 100,000 sentences.
-- Training split: 90,000 sentences.
-- Test split: 10,000 sentences.
-- Random seed: 42.
-- The same sentence indices are used across all three representations.
-
-### Phonetic normalization status
-
-The current Epitran pilot dataset is only partially normalized.
-
-| Category | Tokens | Percentage |
-|---|---:|---:|
-| Converted Devanagari tokens | 339,255 | 17.14% |
-| Other / unchanged tokens | 1,640,544 | 82.86% |
-| Total | 1,979,799 | 100% |
-
-This means most tokens in the current phonetic dataset remain unchanged.
-
-Hindi word identification, Roman-to-Devanagari conversion and phonetic validation are therefore important areas for further improvement.
-
-Validation and correction scripts have been added to the project.
-
----
-
-## Model and Training Configuration
-
-All three representations use the same model and training configuration.
-
-| Parameter | Configuration |
+| Meaning | Romanized variants |
 |---|---|
-| Model | nanoGPT-style Transformer |
-| Tokenizer | BPE |
-| Target vocabulary | 2,000 |
-| Layers | 4 |
+| अच्छा (good) | `acha`, `accha`, `achha`, `achcha` |
+| कुछ (something / some) | `kuch`, `kuchh` |
+
+A spelling-based tokenizer can assign different token sequences to forms that represent the same or similar pronunciation. This project studies whether changing the text representation before Byte-Pair Encoding (BPE) changes the prediction cost of a small language model.
+
+The final experiment compares three pipelines:
+
+1. **Roman BPE** — BPE trained directly on the original Romanized Hinglish.
+2. **Devanagari BPE** — selected Hindi words normalized into Devanagari before BPE.
+3. **Phonetic BPE** — the Devanagari-normalized representation passed through Epitran (`hin-Deva`) to produce IPA strings for the Devanagari portions, followed by BPE.
+
+All three systems use aligned train/test examples from the same 100,000-line L3Cube-HingCorpus sample and the same model/training configuration.
+
+> **Main result:** Phonetic BPE achieved the lowest mean bits per original Roman character, while Devanagari BPE achieved the lowest mean bits per token. The phonetic pipeline's advantage over Devanagari on the shared source-character metric was small (about **0.164%**), so the results should be interpreted cautiously.
+
+---
+
+## Final results at a glance
+
+### Aggregate results
+
+Mean ± sample standard deviation across four runs (seeds 42, 17, 23, and 101). Lower is better.
+
+| Representation | Bits / token | Bits / original Roman character |
+|---|---:|---:|
+| Roman BPE | **6.035131 ± 0.002042** | **2.254790 ± 0.000763** |
+| Devanagari BPE | **5.621286 ± 0.004327** | **2.154471 ± 0.001658** |
+| Phonetic BPE (Epitran IPA) | **5.805827 ± 0.004584** | **2.150938 ± 0.001698** |
+
+### What the numbers say
+
+- **Roman BPE** has the highest mean value on both reported metrics in this experiment.
+- **Devanagari BPE** has the lowest bits/token value.
+- **Phonetic BPE** has the lowest bits/original-character value.
+- Phonetic BPE is lower than Devanagari BPE on bits/original-character in all four paired seed runs.
+- The mean paired difference (Devanagari − Phonetic) is **0.003533 bits/character**, approximately a **0.164%** reduction relative to Devanagari.
+
+### Per-seed results
+
+| Seed | Representation | Bits / token | Bits / original Roman character |
+|---:|---|---:|---:|
+| 42 | Roman | 6.035562 | 2.254952 |
+| 42 | Devanagari | 5.625322 | 2.156018 |
+| 42 | Phonetic | 5.801479 | **2.149327** |
+| 17 | Roman | 6.036028 | 2.255126 |
+| 17 | Devanagari | 5.615496 | 2.152252 |
+| 17 | Phonetic | 5.802268 | **2.149619** |
+| 23 | Roman | 6.032161 | 2.253681 |
+| 23 | Devanagari | 5.620611 | 2.154212 |
+| 23 | Phonetic | 5.809460 | **2.152284** |
+| 101 | Roman | 6.036772 | 2.255404 |
+| 101 | Devanagari | 5.623714 | 2.155401 |
+| 101 | Phonetic | 5.810103 | **2.152522** |
+
+### Results visualizations
+
+The final analysis script produces the following figures:
+
+| Figure | What it shows |
+|---|---|
+| `results/final_analysis/bits_per_original_character.png` | Main shared-denominator comparison |
+| `results/final_analysis/bits_per_token.png` | Token-normalized comparison |
+| `results/final_analysis/paired_difference_phonetic_vs_devanagari.png` | Paired source-character difference by seed |
+| `results/final_analysis/training_loss_all_seeds.png` | Training-loss trajectories across all four seeds |
+
+---
+
+## Experiment flow
+
+The diagram below shows the **final** experiment pipeline. The phonetic path deliberately includes Devanagari normalization first; it is not a direct Roman-to-IPA conversion.
+
+```mermaid
+flowchart TD
+    A["L3Cube-HingCorpus<br/>Romanized Hinglish archive"] --> B["Reservoir sample<br/>100,000 lines · seed 42"]
+    B --> C["Frozen aligned split<br/>90,000 train · 10,000 test"]
+    C --> D["Word inventory + context extraction<br/>56,170 unique word types"]
+    D --> E["Select frequent word types<br/>12,679 types · target 95% occurrence coverage"]
+    E --> F["Context-assisted normalization<br/>GPT-4.1-mini"]
+    F --> G["Normalization mapping<br/>5,345 Hindi mappings"]
+
+    C --> R["Roman representation<br/>Original Romanized text"]
+    C --> H["Devanagari construction<br/>Apply selected Hindi mappings"]
+    G --> H
+    H --> I["Devanagari representation<br/>Unmapped / non-Hindi material retained"]
+    I --> J["Epitran hin-Deva<br/>Convert Devanagari portions to IPA strings"]
+    J --> K["Phonetic representation<br/>Mixed IPA / Roman text"]
+
+    R --> L["Train independent BPE tokenizer<br/>Target vocabulary: 2,000"]
+    I --> M["Train independent BPE tokenizer<br/>Target vocabulary: 2,000"]
+    K --> N["Train independent BPE tokenizer<br/>Target vocabulary: 2,000"]
+
+    L --> O["Matched nanoGPT-style Transformer"]
+    M --> O
+    N --> O
+    O --> P["Train each representation<br/>5 epochs · seeds 42, 17, 23, 101"]
+    P --> Q["Evaluate on aligned held-out examples<br/>10,000 test lines"]
+    Q --> S["Bits / token"]
+    Q --> T["Bits / original Roman character<br/>999,457-character shared denominator"]
+    S --> U["Aggregate across seeds<br/>Mean ± sample SD"]
+    T --> U
+    U --> V["Final tables and plots"]
+```
+
+---
+
+## Dataset and normalization
+
+### Corpus
+
+| Item | Final setting |
+|---|---|
+| Source | L3Cube-HingCorpus, Roman-script archive |
+| Sample size | 100,000 lines / sentences |
+| Training split | 90,000 lines |
+| Test split | 10,000 lines |
+| Split seed | 42 |
+| Original Roman test characters | 999,457 |
+| Alignment | Same source-row indices across all three representations |
+
+**Important:** 100K refers to corpus lines, not vocabulary size.
+
+### Context-assisted normalization
+
+A word inventory was constructed from the sampled corpus. Frequent word types were selected until the selected set targeted approximately 95% of word occurrences. Up to five distinct context examples were supplied per selected word type.
+
+| Normalization item | Count |
+|---|---:|
+| Unique word types in inventory | 56,170 |
+| Selected word types | 12,679 |
+| Normalization rows returned | 12,679 |
+| Hindi mappings used for Devanagari conversion | 5,345 |
+
+Model-returned labels:
+
+| Label | Rows |
+|---|---:|
+| ENGLISH | 5,463 |
+| HINDI | 5,345 |
+| PROPER_NOUN | 1,029 |
+| MIXED | 447 |
+| UNCERTAIN | 248 |
+| ABBREVIATION | 142 |
+| NUMBER | 5 |
+| **Total** | **12,679** |
+
+Confidence labels returned by the normalization model were HIGH: 12,074; LOW: 367; MEDIUM: 238. These are model-output categories, **not independently measured normalization accuracy**.
+
+### Representation paths
+
+| Pipeline | Processing | Model input |
+|---|---|---|
+| Roman BPE | Original Romanized source → BPE | Original Romanized Hinglish |
+| Devanagari BPE | Apply selected Hindi-to-Devanagari mappings; retain other material → BPE | Partially normalized mixed-script text |
+| Phonetic BPE | Devanagari-normalized text → Epitran `hin-Deva` for Devanagari portions; retain other material → BPE | Mixed IPA / Roman representation |
+
+Epitran version **1.36.0** was used with `hin-Deva`. A basic sanity check converted `नमस्ते` to `nəmste`.
+
+The final phonetic corpus consists of Epitran IPA strings for converted Devanagari portions. It is **not** a manually validated, consistently segmented phoneme inventory. English words and unmapped or non-Hindi material were not converted into Hindi IPA.
+
+---
+
+## Model and training configuration
+
+| Parameter | Setting |
+|---|---|
+| Architecture | Custom nanoGPT-style decoder-only Transformer |
+| Training | From scratch |
+| Transformer layers | 4 |
 | Attention heads | 4 |
 | Embedding dimension | 128 |
-| Parameters | Approximately 1.34M |
-| Context length | 256 |
-| Dropout | 0.1 |
+| Feed-forward width | 512 |
+| Context length | 256 tokens |
+| Trainable parameters | 1,338,576 |
+| Tokenizer | Hugging Face Tokenizers BPE |
+| Target vocabulary size | 2,000 per representation |
+| Special tokens | `<PAD>`, `<UNK>`, `<BOS>`, `<EOS>` |
 | Batch size | 32 |
-| Learning rate | 3e-4 |
+| Epochs | 5 per run |
 | Optimizer | Adam |
-| Epochs | 5 |
-| Hardware | NVIDIA CUDA GPU |
-| Random seed | 42 |
+| Learning rate | 3 × 10⁻⁴ |
+| Dropout | 0.1 |
+| Device used | CUDA GPU (NVIDIA GeForce RTX 4050, 6 GB reported in WSL) |
+| Seeds | 42, 17, 23, 101 |
 
-The same model architecture and training settings are maintained to make the representation comparison as fair as possible.
+Each representation has its own BPE tokenizer, trained only on its corresponding training split. The trainer preserves sentence boundaries and creates non-overlapping chunks of up to 256 tokens within each sentence.
 
 ---
 
 ## Evaluation
 
-The current experiment includes:
+Two metrics are reported because the three tokenizers can segment the same source material into different numbers of tokens.
 
-- **Bits per Character (BPC):** Measures how well the model predicts the test text.
-- **Training loss:** Tracks model learning across epochs.
-- **Relative BPC:** Compares the BPC differences between representations.
-- **Corpus composition:** Shows the distribution of normalized and unchanged tokens.
+### 1. Bits per token
 
-Additional evaluation planned:
+\[
+\text{bits/token} =
+\frac{\text{total test cross-entropy in nats}}
+{\ln(2)\times\text{number of scored tokens}}
+\]
 
-- Normalization accuracy through manual validation.
-- Average tokens per sentence.
-- Vocabulary coverage and token fertility.
-- Performance on spelling-perturbed test data.
+This describes average prediction cost per tokenizer token. Because token counts depend on the tokenizer, it is not a shared-unit comparison across representations.
 
----
+### 2. Bits per original Roman character
 
-## Visualizations
+\[
+\text{bits/original character} =
+\frac{\text{total test cross-entropy in nats}}
+{\ln(2)\times\text{original Roman test characters}}
+\]
 
-The following plots are available in `results/plots/`:
+The denominator is **999,457 original Roman test characters for every pipeline**. This is the common-denominator metric and the fairest of the two for comparing representations.
 
-- `bpc_comparison.png` — BPC comparison across representations.
-- `training_loss.png` — Training loss across epochs.
-- `relative_bpc.png` — Relative BPC differences.
-- `corpus_composition.png` — Distribution of normalized and unchanged tokens.
+### Aggregation
 
----
-
-## Limitations
-
-1. **Incomplete phonetic normalization:** Only 17.14% of tokens were converted in the current Epitran pilot.
-2. **G2P accuracy:** Some phonetic outputs may contain missing or incorrect sounds and require manual validation.
-3. **Mixed-language text:** English words, names, abbreviations and uncertain words need separate handling.
-4. **Single random seed:** Current results use seed 42 and need to be repeated.
-5. **Approximate BPC comparison:** Different representations produce different token sequences, making direct BPC comparison imperfect.
-6. **Small model:** The experiment uses approximately 1.34M parameters and five training epochs.
-7. **Robustness not directly tested:** A dedicated spelling-perturbation evaluation is still pending.
+The reported aggregate is the mean ± sample standard deviation (`ddof = 1`) across the four seed-level final-epoch measurements. The same held-out test split is reused across seeds; the four seeds are not four independent test datasets.
 
 ---
 
-## Current Status
+## Reproducibility and project files
 
-- [x] Initial eSpeak-based phonetic experiment.
-- [x] Identified inconsistencies in eSpeak processing of Roman Hinglish.
-- [x] Introduced Epitran-based phonetic conversion.
-- [x] Prepared Roman, Devanagari and Epitran-IPA datasets.
-- [x] Added Hindi validation and correction scripts.
-- [x] Created a shared 90/10 train-test split.
-- [x] Trained all three representations using the same nanoGPT configuration.
-- [x] Generated pilot BPC comparison.
-- [x] Saved epoch metrics and visualizations.
-- [ ] Improve Roman Hinglish-to-Devanagari normalization.
-- [ ] Manually validate phonetic conversions.
-- [ ] Repeat experiments using multiple random seeds.
-- [ ] Conduct an ablation study.
-- [ ] Evaluate performance on spelling-perturbed test data.
-- [ ] Investigate sentiment classification and fine-tuning (deferred).
+Key scripts and outputs:
+
+| Purpose | File / location |
+|---|---|
+| Final corpus generation | `generate_final_corpora.py` |
+| Primary final trainer | `experiments/train_comparison.py` |
+| Multi-seed trainer | `experiments/train_comparison_multiseed.py` |
+| Final analysis and plots | `analyze_final_results.py` |
+| Normalization workflow | `normalize_full_95pct.py` |
+| Original and transformed corpus splits | `data/processed/split_*_100k*.txt` |
+| Normalization input | `data/processed/normalization_input_95pct.csv` |
+| Final normalization mapping | `results/normalization_95pct.csv` |
+| Normalization usage record | `results/normalization_95pct_usage.csv` |
+| Per-seed comparison results | `results/comparison_100k_*.csv` and `.json` |
+| Tokenizers | `results/tokenizers/` |
+| Checkpoints | `results/checkpoints/` |
+| Training logs | `results/logs/` |
+| Batch-level metrics | `results/metrics/batch_loss_{pipeline}_{run_tag}.csv` |
+| Epoch-level metrics | `results/metrics/epoch_metrics_{pipeline}_{run_tag}.csv` |
+| Final analysis tables and plots | `results/final_analysis/` |
+
+Final run tags:
+
+| Seed | Run tag |
+|---:|---|
+| 42 | `100k_final_epitran` |
+| 17 | `100k_seed17` |
+| 23 | `100k_seed23` |
+| 101 | `100k_seed101` |
+
+The final analysis uses these four final run tags. Historical pilot artifacts (for example, `100k_epitran_pilot`) are not part of the final aggregate.
+
+### Re-running
+
+Run commands from the repository root and use the project's configured Python environment. The final workflow is organized around these scripts:
+
+1. Prepare the 95%-coverage normalization inputs and mapping.
+2. Generate the aligned Devanagari and Epitran-IPA corpora with `generate_final_corpora.py`.
+3. Train the three representations using `experiments/train_comparison.py` and `experiments/train_comparison_multiseed.py`.
+4. Regenerate tables and figures using `analyze_final_results.py`.
+
+The exact runtime arguments and environment variables are defined in the scripts. Check each script's current argument parser/configuration before launching a full training run; do not assume that an old pilot command is valid for the final experiment.
 
 ---
 
-## Next Steps
+## Interpretation
 
-1. Improve Hindi word identification and normalization.
-2. Validate Epitran outputs against manually checked pronunciations.
-3. Compare partially normalized and fully validated phonetic datasets.
-4. Repeat all experiments with additional random seeds (123 and 2026).
-5. Calculate mean BPC and standard deviation.
-6. Build a spelling-perturbed test set to directly evaluate robustness to spelling variation.
+The final results suggest that representation and normalization choices affect language-model prediction cost on this Hinglish sample. Both transformed pipelines outperform the Roman baseline on the shared source-character metric. However, the experiment does **not** establish that phonetic tokenization is universally superior.
+
+The phonetic pipeline's source-character advantage over Devanagari is consistent in direction across the four seeds, but small in magnitude. Moreover, the phonetic pipeline includes Devanagari normalization upstream. The measured difference therefore belongs to the **complete preprocessing pipeline**, not to IPA conversion in isolation.
 
 ---
 
-## References
+## Limitations and scope
 
-1. Goriely et al. (2024). *Babble to Words*.
-2. *Tokenization Limits Phonological Knowledge* (2026).
-3. L3Cube-HingCorpus, L3Cube Pune.
-4. Hinglish-Hindi Transliteration Dataset, Hugging Face.
-5. SemEval-2020 Task 9: Sentiment Analysis of Code-Mixed Tweets.
-6. Epitran: Grapheme-to-phoneme conversion toolkit.
-7. eSpeak NG: Text-to-speech and phonemization toolkit.
+- The final IPA data are Epitran strings for converted Devanagari portions, not a manually validated phoneme inventory.
+- Conversion quality has not yet been independently measured through a stratified manual audit. Epitran may produce pronunciation or transliteration errors.
+- The mapping targets approximately 95% of word occurrences; this does not mean 95% of all characters or linguistic forms were independently verified.
+- Unmapped, English, proper-name, mixed, uncertain, and other material may remain in its original form.
+- Four seeds provide useful run-to-run evidence, but are too few for strong statistical-significance claims. All runs share the same held-out test set.
+- Bits/token is tokenizer-dependent. Bits/original Roman character is the shared-denominator metric.
+- The study uses one sampled Hinglish corpus and a small model (~1.34M parameters); results should not be generalized automatically to larger models, other domains, or speech.
+- Sentiment classification, spelling-perturbation robustness, and a full phoneme-inventory evaluation were not completed in this final experiment.
+- The earlier direct eSpeak route was rejected because Romanized Hinglish was passed to Hindi eSpeak and produced language-switch markers and implausible conversions. Its historical score is excluded from the final results.
+
+### What remains
+
+- Manually audit a stratified sample of normalized Hindi words and Epitran outputs.
+- Document normalization correctness and IPA conversion quality separately, including failure examples.
+- Update the paper's abstract, Results, Discussion, conclusion, and limitations using the final four-seed values.
+- Complete citations, bibliography, affiliations, acknowledgments, and submission formatting.
+- For a stronger phonetic claim, run a follow-up experiment that isolates the effect of Devanagari normalization from the effect of IPA conversion.
 
 ---
 
-**Project status:** Three-way pilot comparison completed. Further normalization, validation and robustness experiments are required before drawing conclusions about the hypothesis.
+## Conclusion
+
+Across four random seeds, both Devanagari BPE and the Epitran-IPA-based pipeline achieved lower bits per original Roman character than the Roman BPE baseline on the evaluated Hinglish corpus. Devanagari BPE obtained the lowest bits-per-token value, whereas the Epitran-IPA pipeline obtained the lowest mean bits-per-original-character value. The phonetic pipeline's advantage over Devanagari on the shared source-character metric was small (approximately 0.164%) but had the same direction across all four seeds. Because the phonetic representation depends on partial normalization and unvalidated IPA conversion, these results describe the complete preprocessing pipelines rather than proving that phoneme-based tokenization is inherently superior.
+
+---
+
+## References and tools
+
+- **Dataset:** L3Cube-HingCorpus (Romanized Hinglish archive).
+- **Normalization:** GPT-4.1-mini, used for context-assisted classification and mapping of selected word types.
+- **Phonetic conversion:** [Epitran](https://github.com/dmort27/epitran), version 1.36.0, `hin-Deva`.
+- **Tokenizer:** [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers).
+- **Model:** Custom nanoGPT-style decoder-only Transformer.
+
+---
+
+<div align="center">
+
+**Sound Over Spelling** · Final four-seed experiment · December 2026
+
+</div>
