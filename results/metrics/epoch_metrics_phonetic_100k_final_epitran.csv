@@ -1,0 +1,6 @@
+representation,epoch,train_loss,bits_per_token,bits_per_original_char,test_cross_entropy_nats,test_tokens_scored,original_roman_test_characters
+phonetic,1,5.163871876036969,,,,,
+phonetic,2,4.444945072720773,,,,,
+phonetic,3,4.2439418944661345,,,,,
+phonetic,4,4.150891976030928,,,,,
+phonetic,5,4.091983998143995,5.801479370004323,2.1493272628701994,1488991.1708872318,370278,999457

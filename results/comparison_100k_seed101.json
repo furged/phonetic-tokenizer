@@ -1,0 +1,77 @@
+[
+  {
+    "representation": "roman",
+    "run_tag": "100k_seed101",
+    "seed": 101,
+    "vocab_size": 2000,
+    "max_seq_length": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "n_embed": 128,
+    "dropout": 0.1,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "epochs": 5,
+    "train_path": "data/processed/split_train_100k.txt",
+    "test_path": "data/processed/split_test_100k.txt",
+    "metric_denominators": {
+      "bits_per_token": "representation-specific validation tokens",
+      "bits_per_original_char": "original Roman validation characters"
+    },
+    "original_roman_test_characters": 999457,
+    "test_tokens_scored": 373408,
+    "test_cross_entropy_nats": 1562477.7464897633,
+    "bits_per_token": 6.036771832312496,
+    "bits_per_original_char": 2.255403580504358
+  },
+  {
+    "representation": "devanagari",
+    "run_tag": "100k_seed101",
+    "seed": 101,
+    "vocab_size": 2000,
+    "max_seq_length": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "n_embed": 128,
+    "dropout": 0.1,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "epochs": 5,
+    "train_path": "data/processed/split_train_100k_devanagari_final.txt",
+    "test_path": "data/processed/split_test_100k_devanagari_final.txt",
+    "metric_denominators": {
+      "bits_per_token": "representation-specific validation tokens",
+      "bits_per_original_char": "original Roman validation characters"
+    },
+    "original_roman_test_characters": 999457,
+    "test_tokens_scored": 383062,
+    "test_cross_entropy_nats": 1493199.1314274073,
+    "bits_per_token": 5.623713607640612,
+    "bits_per_original_char": 2.155401364911175
+  },
+  {
+    "representation": "phonetic",
+    "run_tag": "100k_seed101",
+    "seed": 101,
+    "vocab_size": 2000,
+    "max_seq_length": 256,
+    "n_layers": 4,
+    "n_heads": 4,
+    "n_embed": 128,
+    "dropout": 0.1,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "epochs": 5,
+    "train_path": "data/processed/split_train_100k_phonetic_final.txt",
+    "test_path": "data/processed/split_test_100k_phonetic_final.txt",
+    "metric_denominators": {
+      "bits_per_token": "representation-specific validation tokens",
+      "bits_per_original_char": "original Roman validation characters"
+    },
+    "original_roman_test_characters": 999457,
+    "test_tokens_scored": 370278,
+    "test_cross_entropy_nats": 1491204.4241198301,
+    "bits_per_token": 5.810102754226181,
+    "bits_per_original_char": 2.1525220471009376
+  }
+]

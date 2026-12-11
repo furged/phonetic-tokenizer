@@ -1,0 +1,6 @@
+representation,epoch,train_loss,bits_per_token,bits_per_original_char,test_cross_entropy_nats,test_tokens_scored,original_roman_test_characters
+devanagari,1,5.017512191918971,,,,,
+devanagari,2,4.2988933902207345,,,,,
+devanagari,3,4.107207974363357,,,,,
+devanagari,4,4.019204532099652,,,,,
+devanagari,5,3.962877776086924,5.620610797345635,2.1542121504505083,1492375.2783721685,383062,999457
