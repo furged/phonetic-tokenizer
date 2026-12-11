@@ -91,87 +91,47 @@ The final analysis script produces the following figures:
 
 The diagram below shows the **final** experiment pipeline. The phonetic path deliberately includes Devanagari normalization first; it is not a direct Roman-to-IPA conversion.
 
-```text
-                         L3Cube-HingCorpus
-                      Romanized Hinglish archive
-                                |
-                                v
-                    Reservoir sample: 100,000 lines
-                              seed 42
-                                |
-                                v
-                   Frozen aligned train/test split
-                      90,000 train / 10,000 test
-                                |
-                 +--------------+----------------+
-                 |                               |
-                 v                               v
-        Word inventory + contexts        Original Roman corpus
-          56,170 word types                       |
-                 |                                |
-                 v                                v
-       Select frequent word types              ROMAN PATH
-       12,679 types; target 95%                    |
-       occurrence coverage                        v
-                 |                         Train Roman BPE
-                 v                                |
-       GPT-4.1-mini normalization                  |
-                 |                                |
-                 v                                |
-        Normalization mapping                     |
-         5,345 Hindi mappings                     |
-                 |                                |
-                 v                                |
-       Apply Hindi-to-Devanagari mappings         |
-       Retain unmapped / non-Hindi text           |
-                 |                                |
-          +------+-------------------+            |
-          |                          |            |
-          v                          v            |
-    DEVANAGARI PATH            PHONETIC PATH       |
-          |                          |            |
-          v                          v            |
-    Train Devanagari BPE      Epitran hin-Deva    |
-          |                   on Devanagari text  |
-          |                          |            |
-          |                          v            |
-          |                  Mixed IPA / Roman    |
-          |                          |            |
-          |                          v            |
-          |                  Train Phonetic BPE   |
-          |                          |            |
-          +--------------------------+------------+
-                                     |
-                                     v
-                       Three independent BPE tokenizers
-                         Target vocabulary: 2,000
-                                     |
-                                     v
-                       Matched nanoGPT-style Transformer
-                         4 layers / 4 heads / 128 dim
-                                     |
-                                     v
-                        Train each pipeline for 5 epochs
-                           Seeds: 42, 17, 23, 101
-                                     |
-                                     v
-                       Evaluate on aligned 10K test set
-                                     |
-                    +----------------+----------------+
-                    |                                 |
-                    v                                 v
-               Bits / token                 Bits / original Roman char
-                                              Shared denominator:
-                                                999,457 chars
-                    |                                 |
-                    +----------------+----------------+
-                                     |
-                                     v
-                        Aggregate across four seeds
-                            Mean ± sample SD
-                                     |
-                                     v
-                         Final tables and plots
+```mermaid
+flowchart TD
+    A["L3Cube-HingCorpus<br/>Romanized Hinglish archive"] --> B["Reservoir sample: 100,000 lines<br/>seed 42"]
+    B --> C["Frozen aligned split<br/>90,000 train / 10,000 test"]
+    C --> D["Word inventory and context extraction<br/>56,170 word types"]
+    D --> E["Select 12,679 word types<br/>target: 95% occurrence coverage"]
+    E --> F["GPT-4.1-mini context-assisted normalization"]
+    F --> G["5,345 Hindi mappings<br/>retain unmapped and non-Hindi material"]
+
+    C --> R["ROMAN PATH<br/>Original Romanized corpus"]
+    G --> V["DEVANAGARI PATH<br/>Apply Hindi-to-Devanagari mappings"]
+    V --> P["PHONETIC PATH<br/>Epitran hin-Deva on Devanagari portions"]
+
+    R --> T1["Train Roman BPE"]
+    V --> T2["Train Devanagari BPE"]
+    P --> T3["Mixed IPA / Roman representation<br/>Train Phonetic BPE"]
+
+    T1 --> X["Three independent BPE tokenizers<br/>Target vocabulary: 2,000"]
+    T2 --> X
+    T3 --> X
+
+    X --> M["Matched nanoGPT-style Transformer<br/>4 layers / 4 heads / 128 dimensions"]
+    M --> N["Train for 5 epochs<br/>Seeds: 42, 17, 23, 101"]
+    N --> Q["Evaluate on aligned 10K test set"]
+
+    Q --> BT["Bits per token"]
+    Q --> BC["Bits per original Roman character<br/>Shared denominator: 999,457 characters"]
+
+    BT --> AG["Aggregate four seeds<br/>Mean ± sample standard deviation"]
+    BC --> AG
+    AG --> Z["Final results tables and plots"]
+
+    classDef data fill:#e8f0fe,stroke:#4c6ef5,color:#172554
+    classDef process fill:#e6fcf5,stroke:#0ca678,color:#064e3b
+    classDef model fill:#fff4e6,stroke:#f08c00,color:#7c2d12
+    classDef result fill:#f3f0ff,stroke:#7950f2,color:#3b1d78
+
+    class A,B,C,D,E,F,G data
+    class R,V,P,T1,T2,T3 process
+    class X,M,N model
+    class Q,BT,BC,AG,Z result
 ```
 
 ---
