@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn>=0.30
+epitran>=1.25
+panphon>=0.20
+tokenizers>=0.19
