@@ -31,3 +31,5 @@ transformers>=4.30
 pyyaml>=6.0
 pandas>=1.5
 epitran>=1.17
+fastapi>=0.115
+uvicorn>=0.30
