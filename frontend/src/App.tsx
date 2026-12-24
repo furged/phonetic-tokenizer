@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from './config/api'
 import type { HealthResponse, NavSection } from './types/research'
 import { Masthead } from './components/Masthead'
 import { PlaygroundSection } from './components/PlaygroundSection'
@@ -13,7 +14,7 @@ export function App() {
   const [backendError, setBackendError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/api/health')
+    fetch(apiUrl('/api/health'))
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()

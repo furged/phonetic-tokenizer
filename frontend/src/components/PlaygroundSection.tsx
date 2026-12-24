@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { apiUrl } from '../config/api'
 import type {
   HealthResponse,
   PipelineId,
@@ -72,7 +73,7 @@ export function PlaygroundSection({ health, backendError }: PlaygroundSectionPro
       setLoading(true)
       setError(null)
       try {
-        const res = await fetch('/api/tokenize', {
+        const res = await fetch(apiUrl('/api/tokenize'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -114,9 +115,11 @@ export function PlaygroundSection({ health, backendError }: PlaygroundSectionPro
     setVocabError(null)
     try {
       const res = await fetch(
-        `/api/vocab-lookup?pipeline=${encodeURIComponent(pipeline)}&query=${encodeURIComponent(
-          vocabQuery.trim(),
-        )}`,
+        apiUrl(
+          `/api/vocab-lookup?pipeline=${encodeURIComponent(pipeline)}&query=${encodeURIComponent(
+            vocabQuery.trim(),
+          )}`,
+        ),
       )
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
