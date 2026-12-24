@@ -53,6 +53,7 @@ temp_phonemes.txt
 .venv310/
 results/logs/
 
-# Generated artifacts
-results/tokenizers/
+# Generated artifacts (keep final 100k Epitran tokenizers for deployment)
+results/tokenizers/*
+!results/tokenizers/tokenizer_*_100k_final_epitran.json
 test_hindi.wav
