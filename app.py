@@ -5,8 +5,8 @@ import uvicorn
 try:
     import spaces
 
-    if hasattr(spaces, "gpu"):
-        @spaces.gpu
+    if hasattr(spaces, "GPU"):
+        @spaces.GPU
         def _zerogpu_keepalive() -> None:
             return None
 except ImportError:
