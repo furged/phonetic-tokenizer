@@ -1,5 +1,6 @@
-"""Entrypoint for Hugging Face Spaces (runs FastAPI + built React frontend on port 7860)."""
+"""Entrypoint for Hugging Face Spaces (runs FastAPI + built React frontend)."""
 
+import os
 import uvicorn
 from backend.app import app as fastapi_app
 
@@ -28,4 +29,5 @@ except ImportError:
     pass
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=7860)
+    port = int(os.environ.get("GRADIO_SERVER_PORT", os.environ.get("PORT", "7860")))
+    uvicorn.run(app, host="0.0.0.0", port=port)
